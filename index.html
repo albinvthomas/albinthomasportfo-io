@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albin Thomas - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050810;
+            --primary-accent: #4fd1c5; /* Muted cyan */
+            --secondary-accent: #63b3ed; /* Muted blue */
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.4);
+            --card-border: rgba(79, 209, 197, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(79, 209, 197, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(99, 179, 237, 0.03) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, h4, .orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes driftUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .float-subtle { animation: subtleFloat 6s ease-in-out infinite; }
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 1.2s; }
+
+        .fade-in-up {
+            animation: driftUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            position: relative;
+            height: 100%;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(79, 209, 197, 0.3);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .text-cyan { color: var(--primary-accent); }
+        .text-blue { color: var(--secondary-accent); }
+        
+        section { margin-bottom: 12vh; }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title::before {
+            content: '';
+            height: 2px;
+            width: 40px;
+            background: var(--primary-accent);
+            display: inline-block;
+        }
+
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            max-width: 650px;
+        }
+        
+        .hero .location {
+            font-size: 0.95rem;
+            color: var(--primary-accent);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .role-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: rgba(79, 209, 197, 0.05);
+            border: 1px solid rgba(79, 209, 197, 0.2);
+            color: var(--primary-accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pill.blue {
+            border-color: rgba(99, 179, 237, 0.2);
+            color: var(--secondary-accent);
+            background: rgba(99, 179, 237, 0.05);
+        }
+
+        .skills-category {
+            margin-bottom: 1.5rem;
+        }
+        .skills-category h4 {
+            color: #fff;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .skill-chip {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .skill-chip:hover {
+            border-color: var(--primary-accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+        .tech-stack span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .resume-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        .resume-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .resume-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary-accent);
+            font-size: 1.1rem;
+            line-height: 1.2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            color: var(--primary-accent);
+            border: 1px solid rgba(79, 209, 197, 0.4);
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .btn:hover {
+            background: rgba(79, 209, 197, 0.1);
+            border-color: var(--primary-accent);
+        }
+
+        .grid-split {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 4rem;
+        }
+
+        .timeline-item {
+            border-left: 1px solid rgba(79, 209, 197, 0.3);
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 5px;
+            width: 7px;
+            height: 7px;
+            background: var(--primary-accent);
+            border-radius: 50%;
+        }
+
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .contact-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .contact-btn:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+            transform: translateY(-3px);
+        }
+
+        .tilt-card { transform-origin: center center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero fade-in-up">
+            <h1 class="orbitron">ALBIN THOMAS</h1>
+            <p class="subtitle">Cloud Architect & Backend Specialist. Built and deployed DevFlow, a production-grade AI-powered CI/CD platform.</p>
+            <div class="location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Kerala, India | +91 9074549580
+            </div>
+            
+            <div class="role-tags">
+                <span class="pill">Backend Developer</span>
+                <span class="pill blue">Cloud Engineer</span>
+                <span class="pill">DevOps</span>
+            </div>
+            
+            <div class="contact-links" style="margin-top: 3rem;">
+                <a href="mailto:albinvthomas089@gmail.com" class="contact-btn" title="Email">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
+                <a href="#" class="contact-btn" title="LinkedIn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="#" class="contact-btn" title="GitHub">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="fade-in-up delay-1">
+            <h2 class="section-title orbitron"><span class="text-cyan">01.</span> Technical Skills</h2>
+            
+            <div class="skills-category">
+                <h4>Backend & APIs</h4>
+                <div class="skills-container">
+                    <div class="skill-chip">Python</div>
+                    <div class="skill-chip">FastAPI</div>
+                    <div class="skill-chip">Java</div>
+                    <div class="skill-chip">Kotlin</div>
+                    <div class="skill-chip">SQLAlchemy</div>
+                    <div class="skill-chip">REST APIs</div>
+                    <div class="skill-chip">Microservices</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h4>Cloud & DevOps</h4>
+                <div class="skills-container">
+                    <div class="skill-chip">AWS</div>
+                    <div class="skill-chip">GCP</div>
+                    <div class="skill-chip">OCI</div>
+                    <div class="skill-chip">Docker</div>
+                    <div class="skill-chip">GitHub Actions</div>
+                    <div class="skill-chip">Jenkins</div>
+                    <div class="skill-chip">Terraform / IaC</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h4>Databases & Security</h4>
+                <div class="skills-container">
+                    <div class="skill-chip">PostgreSQL</div>
+                    <div class="skill-chip">MySQL</div>
+                    <div class="skill-chip">OAuth 2.0</div>
+                    <div class="skill-chip">JWT</div>
+                    <div class="skill-chip">IAM Policies</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="fade-in-up delay-2">
+            <h2 class="section-title orbitron"><span class="text-cyan">02.</span> Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="glass-card tilt-card float-subtle">
+                    <h3 class="orbitron text-cyan">DevFlow</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">AI-Powered CI/CD Automation Platform</p>
+                    
+                    <ul class="resume-list">
+                        <li>Architected a full-stack DevOps platform parsing GitHub repos to auto-detect tech stacks.</li>
+                        <li>Utilized Google Gemini AI to generate production-ready Dockerfiles and CI/CD pipelines in seconds.</li>
+                        <li>Built async Python backend with SQLAlchemy async ORM, Pydantic, and JWT authentication.</li>
+                        <li>Implemented real-time Docker build log streaming via Server-Sent Events (SSE) to the frontend.</li>
+                    </ul>
+
+                    <div class="tech-stack">
+                        <span>FastAPI</span>
+                        <span>Docker</span>
+                        <span>GCP</span>
+                        <span>React</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                    <a href="#" class="btn">View Live</a>
+                </div>
+
+                <div class="glass-card tilt-card float-subtle delay-1">
+                    <h3 class="orbitron text-blue">SmartPhoneDoctor</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Android Device Health Analyzer</p>
+                    
+                    <ul class="resume-list">
+                        <li>Built a real-time Android device health analyzer generating dynamic 0–100 health scores.</li>
+                        <li>Interfaced with UsageStatsManager and BatteryManager APIs for actionable diagnostics.</li>
+                        <li>Applied MVVM Clean Architecture with Hilt dependency injection and Room Database.</li>
+                    </ul>
+
+                    <div class="tech-stack">
+                        <span>Kotlin</span>
+                        <span>Jetpack Compose</span>
+                        <span>MVVM</span>
+                        <span>Hilt</span>
+                        <span>Room</span>
+                    </div>
+                    <a href="#" class="btn" style="border-color: rgba(99, 179, 237, 0.4); color: var(--secondary-accent);">GitHub</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section class="fade-in-up delay-1 grid-split">
+            
+            <div>
+                <h2 class="section-title orbitron"><span class="text-cyan">03.</span> Experience</h2>
+                <div class="timeline-item">
+                    <h4 class="orbitron" style="font-size: 1.1rem; color: #fff; margin-bottom: 0.2rem;">Google Cloud Internship</h4>
+                    <p class="text-blue" style="font-size: 0.9rem; margin-bottom: 1rem;">Innovate Intern Program - 2024</p>
+                    <ul class="resume-list">
+                        <li>Developed a cloud-based cybersecurity solution using Google Cloud Functions.</li>
+                        <li>Implemented event-driven threat detection pipelines with automated security response workflows on GCP.</li>
+                        <li>Gained hands-on exposure to serverless architecture, GCP IAM policies, and cloud-native security patterns.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title orbitron"><span class="text-cyan">04.</span> Education</h2>
+                <div class="timeline-item">
+                    <h4 class="orbitron" style="font-size: 1.1rem; color: #fff; margin-bottom: 0.2rem;">BCA – Cloud Computing</h4>
+                    <p class="text-blue" style="font-size: 0.9rem; margin-bottom: 1rem;">Kristu Jayanti College, Bangalore (2023 – 2026)</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">All coursework completed. Degree conferral in progress.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 class="orbitron" style="font-size: 1.1rem; color: #fff; margin-bottom: 0.2rem;">Class XII – Computer Science</h4>
+                    <p class="text-blue" style="font-size: 0.9rem; margin-bottom: 1rem;">S.V.V.H.S.S Palemad (2021 – 2023)</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Certifications -->
+        <section class="fade-in-up delay-2">
+            <h2 class="section-title orbitron"><span class="text-cyan">05.</span> Certifications</h2>
+            <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    <span>AWS Solutions Architect (Assoc.)<br><small style="color:var(--text-muted)">In Progress</small></span>
+                </div>
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    AWS Cloud Practitioner Essentials
+                </div>
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    OCI Foundations I & II
+                </div>
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    Oracle APEX Cloud Professional
+                </div>
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    Cloud Security (Palo Alto)
+                </div>
+                <div class="cert-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-accent)" stroke-width="2" style="flex-shrink: 0;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    IBM AI Foundation
+                </div>
+
+            </div>
+        </section>
+        
+        <footer style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.85rem;">
+            <p>Designed and Built by Albin Thomas</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.tilt-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'none';
+            });
+            
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -4; 
+                const rotateY = ((x - centerX) / centerX) * 4;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'transform 0.4s ease-out';
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+            });
+        });
+    </script>
+</body>
+</html>
